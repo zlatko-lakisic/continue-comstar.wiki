@@ -43,7 +43,8 @@ While a run is alive, the engine sends `status` with `heartbeat: true` about eve
 
 ## What “stuck on Generating” usually means
 
-1. Engine not streaming thoughts/stdout — enable the `AGENTIC_SERVE_STREAM_*` flags
-2. Overlay pull with no v0.12.0 status — upgrade Reach/engine; set `timeoutSeconds: 0`
-3. Planner running with only heartbeats — wait; check engine logs
-4. WebSocket dropped — reconnect; see [[Troubleshooting]]
+1. Continue autodetected ChatML for `ao_reach` and `streamChat` dropped thinking (`_streamComplete` keeps assistant only). Fixed by clearing `templateMessages` on AOReach and listing `ao_reach` in `PROVIDER_HANDLES_TEMPLATING`. If **Preparing AO session…** never appears, it is this client path, not engine flags.
+2. Engine not streaming thoughts/stdout — enable the `AGENTIC_SERVE_STREAM_*` flags
+3. Overlay pull with no v0.12.0 status — upgrade Reach/engine; set `timeoutSeconds: 0`
+4. Planner running with only heartbeats — wait; check engine logs
+5. WebSocket dropped — reconnect; see [[Troubleshooting]]
